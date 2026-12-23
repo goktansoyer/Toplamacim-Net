@@ -13,8 +13,6 @@
 ## 📸 Ekran Görüntüleri
 
 ![Toplamacım.net Arayüz 1](screenshots/arayuz_1.png)
-![Toplamacım.net Planlama 1](screenshots/planlama_1.jpg)
-![Toplamacım.net Planlama 2](screenshots/planlama_2.jpg)
 ![Toplamacım.net Ürün Karşılaştırma 1](screenshots/urun_karsilastirma_1.png)
 ![Toplamacım.net Ürün Karşılaştırma 2](screenshots/urun_karsilastirma_2.png)
 ![Toplamacım.net Ürün Karşılaştırma 3](screenshots/urun_karsilastirma_3.png)
@@ -80,9 +78,8 @@ Toplamacim-Net/
 🚀 Kurulum ve Çalıştırma
 Not: Hedef e-ticaret siteleri zamanla HTML yapılarını güncellediği için web scraping seçicileri (selectors) güncel site tasarımlarına göre düzenlenmelidir.
 1. Depoyu klonlayın ve bağımlılıkları kurun:
-git clone [https://github.com/KULLANICI_ADIN/REPO_ADIN.git]
-(https://github.com/KULLANICI_ADIN/REPO_ADIN.git)
-cd REPO_ADIN
+git clone https://github.com/goktansoyer/Toplamacim-Net.git
+cd Toplamacim-Net
 pip install -r requirements.txt
 playwright install chromium
 2. Yapılandırma:
