@@ -81,20 +81,29 @@ Toplamacim-Net/
 └── screenshots/            # Proje ekran görüntüleri
 ```
 
-🚀 Kurulum ve Çalıştırma
-Not: Hedef e-ticaret siteleri zamanla HTML yapılarını güncellediği için web scraping seçicileri (selectors) güncel site tasarımlarına göre düzenlenmelidir.
-1. Depoyu klonlayın ve bağımlılıkları kurun:
-git clone [https://github.com/goktansoyer/Toplamacim-Net.git](https://github.com/goktansoyer/Toplamacim-Net.git)
-cd Toplamacim-Net
-pip install -r requirements.txt
-playwright install chromium
-2. Yapılandırma:
-- PostgreSQL üzerinde bir veritabanı oluşturun.
-- Bot dosyaları ve app.py içerisindeki DB_SIFRE ve GROQ_API_KEY alanlarına kendi bilgilerinizi girin.
-3. Botları ve Web Arayüzünü Çalıştırın:
-# Veritabanını doldurmak için (opsiyonel olarak botlar tek tek çalıştırılabilir)
-python ana.py
-# Web arayüzünü başlatmak için
-python app.py
-Tarayıcınızda http://127.0.0.1:5000 adresine giderek uygulamayı görüntüleyebilirsiniz.
+## 🚀 Kurulum ve Çalıştırma
 
+> **Not:** Hedef e-ticaret siteleri zamanla HTML yapılarını güncellediği için web scraping seçicileri (selectors) güncel site tasarımlarına göre düzenlenmelidir.
+
+1. **Depoyu klonlayın ve bağımlılıkları kurun:**
+   ```bash
+   git clone https://github.com/goktansoyer/Toplamacim-Net.git
+   cd Toplamacim-Net
+   pip install -r requirements.txt
+   playwright install chromium
+   ```
+
+2. **Yapılandırma:**
+   * PostgreSQL üzerinde bir veritabanı oluşturun.
+   * Bot dosyaları ve `app.py` içerisindeki `DB_SIFRE` ve `GROQ_API_KEY` alanlarına kendi bilgilerinizi girin.
+
+3. **Botları ve Web Arayüzünü Çalıştırın:**
+   ```bash
+   # Veritabanını doldurmak için (opsiyonel olarak botlar tek tek çalıştırılabilir)
+   python ana.py
+
+   # Web arayüzünü başlatmak için
+   python app.py
+   ```
+
+Tarayıcınızda `[http://127.0.0.1:5000](http://127.0.0.1:5000)` adresine giderek uygulamayı görüntüleyebilirsiniz.
