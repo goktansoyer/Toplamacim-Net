@@ -55,14 +55,19 @@ flowchart LR
     F -->|REST JSON API| UI
 ```
 
-✨ Öne Çıkan Özellikler
-- Modüler Bot Mimarisi: Veri toplama (sinerji_bot.py, incehesap_bot.py), veri tamamlama (eksikleri_doldur) ve temizlik (temizlik_robotu) scriptleri hem tekil olarak hem de merkezi kontrolcü (ana.py) üzerinden tam otomatik çalıştırılabilir.
-- Yapay Zeka (LLM) Destekli Veri Temizleme: E-ticaret sitelerindeki düzensiz ürün başlıkları ve HTML tabloları, Groq API (Llama 3.1) ile işlenerek Marka, Model, Bellek, DDR Tipi, Hız (MHz) ve Gecikme (CL) gibi standart JSON alanlarına ayrıştırılır.
-- Hassas Ürün Eşleştirme (SQL FULL OUTER JOIN): Farklı sitelerdeki aynı ürünler SQL seviyesinde eşleştirilir. Masaüstü ve dizüstü (Notebook/SODIMM) RAM'lerin veya farklı CL değerlerine sahip ürünlerin yanlış eşleşmesini (False Positive) önlemek için URL ve esnek CL filtreleme kuralları uygulanmıştır.
-- Zaman Serisi Fiyat Geçmişi: Ana tablolar güncel durumu (UPDATE) tutarken, fiyat_gecmisi tablosu her fiyat değişimini tarih/saat bilgisiyle yeni bir satır (INSERT) olarak saklar. Arayüzde fiyat kutularının üzerine gelindiğinde (hover) son 3 fiyat güncellemesi listelenir.
-- Akıllı Arama ve Kullanıcı Deneyimi (UX): Türkçe karakter normalizasyonu (İ/i, Ş/ş vb.), çoklu kelime ayrıştırma, 32 GB / 32GB regex birleştirme, stokta olmayan ürünlerin filtrelenmesi, kategoriye özel popüler arama önerileri ve hata toleranslı (eksik görsel durumunda varsayılan ikon gösteren) arayüz.
+## ✨ Öne Çıkan Özellikler
 
-📂 Proje Yapısı
+* **Modüler Bot Mimarisi:** Veri toplama (`sinerji_bot.py`, `incehesap_bot.py`), veri tamamlama (`eksikleri_doldur.py`) ve temizlik (`temizlik_robotu.py`) scriptleri hem tekil olarak hem de merkezi kontrolcü (`ana.py`) üzerinden tam otomatik çalıştırılabilir.
+* **Yapay Zeka (LLM) Destekli Veri Temizleme:** E-ticaret sitelerindeki düzensiz ürün başlıkları ve HTML tabloları, Groq API (Llama 3.1) ile işlenerek Marka, Model, Bellek, DDR Tipi, Hız (MHz) ve Gecikme (CL) gibi standart JSON alanlarına ayrıştırılır.
+* **Hassas Ürün Eşleştirme (SQL `FULL OUTER JOIN`):** Farklı sitelerdeki aynı ürünler SQL seviyesinde eşleştirilir. Masaüstü ve dizüstü (Notebook/SODIMM) RAM'lerin veya farklı CL değerlerine sahip ürünlerin yanlış eşleşmesini (False Positive) önlemek için URL ve esnek CL filtreleme kuralları uygulanmıştır.
+* **Zaman Serisi Fiyat Geçmişi:** Ana tablolar güncel durumu (`UPDATE`) tutarken, `fiyat_gecmisi` tablosu her fiyat değişimini tarih/saat bilgisiyle yeni bir satır (`INSERT`) olarak saklar. Arayüzde fiyat kutularının üzerine gelindiğinde (hover) son 3 fiyat güncellemesi listelenir.
+* **Akıllı Arama ve Kullanıcı Deneyimi (UX):** Türkçe karakter normalizasyonu (`İ/i`, `Ş/ş` vb.), çoklu kelime ayrıştırma, `32 GB` / `32GB` regex birleştirme, stokta olmayan ürünlerin filtrelenmesi, kategoriye özel popüler arama önerileri ve hata toleranslı (eksik görsel durumunda varsayılan ikon gösteren) arayüz.
+
+---
+
+## 📂 Proje Yapısı
+
+```text
 Toplamacim-Net/
 ├── app.py                  # Flask backend ve arama/geçmiş API uç noktaları
 ├── ana.py                  # Tüm botları sırayla çalıştıran ana kontrolcü
@@ -74,11 +79,12 @@ Toplamacim-Net/
 ├── templates/
 │   └── index.html          # Bootstrap 5 ve Vanilla JS tabanlı arayüz
 └── screenshots/            # Proje ekran görüntüleri
+```
 
 🚀 Kurulum ve Çalıştırma
 Not: Hedef e-ticaret siteleri zamanla HTML yapılarını güncellediği için web scraping seçicileri (selectors) güncel site tasarımlarına göre düzenlenmelidir.
 1. Depoyu klonlayın ve bağımlılıkları kurun:
-git clone https://github.com/goktansoyer/Toplamacim-Net.git
+git clone [https://github.com/goktansoyer/Toplamacim-Net.git](https://github.com/goktansoyer/Toplamacim-Net.git)
 cd Toplamacim-Net
 pip install -r requirements.txt
 playwright install chromium
